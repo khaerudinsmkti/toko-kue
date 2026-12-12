@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-serif:
+        'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --color-cream: #faf6f1;
+    --color-cream-dark: #f2e9df;
+    --color-espresso: #2c1e1a;
+    --color-espresso-soft: #4a352f;
+    --color-caramel: #b87d55;
+    --color-caramel-dark: #9c6540;
+    --color-blush: #f3e4dc;
+    --color-stone-warm: #73625a;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: #faf6f1;
+    --foreground: #2c1e1a;
+    --card: #ffffff;
+    --card-foreground: #2c1e1a;
+    --popover: #ffffff;
+    --popover-foreground: #2c1e1a;
+    --primary: #2c1e1a;
+    --primary-foreground: #faf6f1;
+    --secondary: #f3e4dc;
+    --secondary-foreground: #2c1e1a;
+    --muted: #f2e9df;
+    --muted-foreground: #73625a;
+    --accent: #f3e4dc;
+    --accent-foreground: #2c1e1a;
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: #ffffff;
+    --border: #e8ddd0;
+    --input: #dfd3c4;
+    --ring: #b87d55;
+    --chart-1: #b87d55;
+    --chart-2: #2c1e1a;
+    --chart-3: #d4a373;
+    --chart-4: #8c5a3c;
+    --chart-5: #e6ccb2;
+    --radius: 0.75rem;
+    --sidebar: #2c1e1a;
+    --sidebar-foreground: #faf6f1;
+    --sidebar-primary: #b87d55;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #3f2c26;
+    --sidebar-accent-foreground: #faf6f1;
+    --sidebar-border: #3f2c26;
+    --sidebar-ring: #b87d55;
+}
+
+.dark {
+    --background: #17110f;
+    --foreground: #faf6f1;
+    --card: #211815;
+    --card-foreground: #faf6f1;
+    --popover: #211815;
+    --popover-foreground: #faf6f1;
+    --primary: #d49b72;
+    --primary-foreground: #17110f;
+    --secondary: #2e221e;
+    --secondary-foreground: #faf6f1;
+    --muted: #2a1f1b;
+    --muted-foreground: #b8a79e;
+    --accent: #332520;
+    --accent-foreground: #faf6f1;
+    --destructive: oklch(0.5 0.19 25);
+    --destructive-foreground: #faf6f1;
+    --border: #362823;
+    --input: #3d2d27;
+    --ring: #c48b5c;
+    --chart-1: #d49b72;
+    --chart-2: #e6ccb2;
+    --chart-3: #b87d55;
+    --chart-4: #8c5a3c;
+    --chart-5: #f3e4dc;
+    --sidebar: #2c1e1a;
+    --sidebar-foreground: #faf6f1;
+    --sidebar-primary: #b87d55;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #3f2c26;
+    --sidebar-accent-foreground: #faf6f1;
+    --sidebar-border: #3f2c26;
+    --sidebar-ring: #c48b5c;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@keyframes bakery-shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.bakery-shimmer-sweep {
+    animation: bakery-shimmer 1.5s infinite linear;
+}
