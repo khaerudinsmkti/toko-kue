@@ -3,11 +3,13 @@ import {
     ArrowRight,
     ArrowUp,
     Award,
+    CakeSlice,
     ChefHat,
     ChevronLeft,
     ChevronRight,
     Clock,
     CreditCard,
+    Home,
     Instagram,
     LayoutDashboard,
     MapPin,
@@ -292,7 +294,7 @@ export default function Welcome({
                 title={`${storeSettings.storeName} — ${storeSettings.tagline}`}
             />
 
-            <div className="min-h-screen bg-cream text-espresso selection:bg-caramel/25 selection:text-espresso">
+            <div className="min-h-screen bg-cream pb-20 text-espresso selection:bg-caramel/25 selection:text-espresso md:pb-0">
                 {/* Optional Promo Announcement Bar (Admin Controlled) */}
                 {storeSettings.showAnnouncement &&
                     storeSettings.announcementBar.trim() !== '' && (
@@ -966,28 +968,73 @@ export default function Welcome({
                     </div>
                 </footer>
 
-                {/* Floating Bottom Cart Bar (Mobile) */}
-                {cart.totalItems > 0 && (
-                    <div className="fixed right-4 bottom-4 left-4 z-30 mx-auto max-w-lg sm:hidden">
+                {/* Mobile App-Style Bottom Navigation Bar */}
+                <nav
+                    aria-label="Navigasi mobile"
+                    className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#e8ddd0] bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(44,30,26,0.08)] backdrop-blur-md md:hidden"
+                >
+                    <div className="mx-auto grid max-w-md grid-cols-5 items-center px-1 py-2">
+                        <a
+                            href="#beranda"
+                            className="flex flex-col items-center justify-center gap-1 rounded-xl py-1 text-espresso-soft transition-colors hover:text-caramel-dark active:scale-95"
+                        >
+                            <Home className="h-5 w-5" />
+                            <span className="text-[10px] font-semibold">
+                                Beranda
+                            </span>
+                        </a>
+
+                        <a
+                            href="#katalog"
+                            className="flex flex-col items-center justify-center gap-1 rounded-xl py-1 text-espresso-soft transition-colors hover:text-caramel-dark active:scale-95"
+                        >
+                            <CakeSlice className="h-5 w-5" />
+                            <span className="text-[10px] font-semibold">
+                                Katalog
+                            </span>
+                        </a>
+
                         <button
                             type="button"
                             onClick={() => setCartOpen(true)}
-                            className="flex w-full cursor-pointer items-center justify-between rounded-full bg-espresso px-5 py-3.5 text-cream shadow-xl shadow-espresso/30 transition-transform active:scale-95"
+                            className="relative flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl py-1 text-espresso transition-colors hover:text-caramel-dark active:scale-95"
                         >
-                            <div className="flex items-center gap-2.5">
-                                <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-caramel px-1.5 text-xs font-bold text-white">
-                                    {cart.totalItems}
-                                </span>
-                                <span className="text-sm font-semibold">
-                                    Lihat Keranjang
-                                </span>
+                            <div className="relative -mt-4 flex h-9 w-9 items-center justify-center rounded-full bg-espresso text-cream shadow-md shadow-espresso/25 ring-4 ring-white">
+                                <ShoppingBag className="h-4 w-4" />
+                                {cart.totalItems > 0 && (
+                                    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-caramel px-1 text-[10px] font-bold text-white shadow-xs">
+                                        {cart.totalItems}
+                                    </span>
+                                )}
                             </div>
-                            <span className="text-sm font-bold">
-                                {formatRupiah(cart.subtotal)}
+                            <span className="text-[10px] font-bold text-espresso">
+                                Keranjang
                             </span>
                         </button>
+
+                        <a
+                            href="#cara-pesan"
+                            className="flex flex-col items-center justify-center gap-1 rounded-xl py-1 text-espresso-soft transition-colors hover:text-caramel-dark active:scale-95"
+                        >
+                            <Sparkles className="h-5 w-5" />
+                            <span className="text-[10px] font-semibold">
+                                Cara Pesan
+                            </span>
+                        </a>
+
+                        <a
+                            href={`https://wa.me/${storeSettings.whatsappNumber}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex flex-col items-center justify-center gap-1 rounded-xl py-1 text-emerald-700 transition-colors hover:text-emerald-800 active:scale-95"
+                        >
+                            <MessageCircle className="h-5 w-5" />
+                            <span className="text-[10px] font-semibold">
+                                WhatsApp
+                            </span>
+                        </a>
                     </div>
-                )}
+                </nav>
 
                 {/* Floating Back-to-Top Button */}
                 <button
@@ -997,9 +1044,7 @@ export default function Welcome({
                     }
                     aria-label="Kembali ke atas"
                     title="Kembali ke atas"
-                    className={`fixed right-5 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-espresso text-cream shadow-lg shadow-espresso/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-caramel-dark active:scale-95 ${
-                        cart.totalItems > 0 ? 'bottom-20 sm:bottom-6' : 'bottom-6'
-                    } ${
+                    className={`fixed right-4 bottom-20 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-espresso text-cream shadow-lg shadow-espresso/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-caramel-dark active:scale-95 md:right-5 md:bottom-6 ${
                         showBackToTop
                             ? 'translate-y-0 opacity-100'
                             : 'pointer-events-none translate-y-4 opacity-0'
